@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Dynasty Baseball Ranker (MVP)
 
-## Getting Started
+League-customizable dynasty baseball ranking app built with Next.js and Supabase.
 
-First, run the development server:
+## What this MVP does
+
+- Configure league-specific stat rules (enabled/disabled, weight, scoring direction)
+- Calculate rankings based on normalized weighted scoring
+- Use Supabase data when configured, or fallback demo data for instant testing
+- Include GitHub-safe guardrails to avoid large-file repository issues
+
+## Tech stack
+
+- Next.js (App Router, JavaScript)
+- Supabase (PostgreSQL)
+- Vercel (recommended deployment)
+
+## Local setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Create `.env.local`:
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+3. Run development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Database setup (Supabase)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run the SQL in `supabase/schema.sql` in Supabase SQL editor.
 
-## Learn More
+Seed `players` table with rows including `stats_json`, for example:
 
-To learn more about Next.js, take a look at the following resources:
+```json
+{
+  "hr": 40,
+  "sb": 20,
+  "rbi": 100,
+  "avg": 0.305,
+  "era": 0
+}
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## GitHub size safety policy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This project avoids typical GitHub size issues by design:
 
-## Deploy on Vercel
+- Do not commit `node_modules`, `.next`, build output, or raw large exports
+- Keep raw datasets outside the repo (store in Supabase or object storage)
+- Run size check before pushing:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run check:repo-size
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The check fails if any tracked file exceeds 50MB.
+
+## Verification commands
+
+```bash
+npm run check:repo-size
+npm run lint
+npm run build
+```
+
+## Deploy to Vercel
+
+1. Push repository to GitHub
+2. Import repository in Vercel
+3. Add environment variables:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+4. Deploy

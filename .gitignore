@@ -23,6 +23,14 @@
 # misc
 .DS_Store
 *.pem
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.parquet
+*.feather
+data/raw/
+exports/
 
 # debug
 npm-debug.log*
