@@ -76,6 +76,10 @@ npm run lint
 npm run build
 ```
 
+## GitHub Actions
+
+On every push to `main` and on pull requests, CI runs: repo size check, ESLint, and `next build`. You can also run it manually from the repository **Actions** tab (**CI** workflow → **Run workflow**).
+
 ## Deploy to Vercel
 
 1. Push repository to GitHub
